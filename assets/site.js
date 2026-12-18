@@ -271,12 +271,17 @@ Analytics.load();
     else if (digits(d.phone).length < 10) err = '연락 가능한 휴대전화 번호를 입력해 주세요.';
     else if (!$('#p-agree').checked) err = '개인정보 수집·이용에 동의해 주셔야 신청이 접수됩니다.';
     const em = $('#popErr'); if (err) { em.textContent = err; em.hidden = false; return; } em.hidden = true;
+    // 두 번 눌러 같은 신청이 두 건 들어오는 것을 막습니다 (상담신청 페이지 폼과 같은 처리)
+    const btn = $('#popSubmit'), label = btn.textContent;
+    if (btn.disabled) return;
+    btn.disabled = true; btn.textContent = '보내는 중…';
     try {
       const ev = isEvent();   // 설명회 카드에서 넣은 신청은 시트에서 바로 구분됩니다
       const r = await send({ form: ev ? '창업설명회 팝업' : '팝업 간편 신청', name: d.name.trim(), phone: d.phone.trim(), status: ev ? '창업설명회 신청' : '팝업 간편 신청', area: (d.area || '').trim(), agree: true, marketing: false });
       Analytics.event('generate_lead', { form_name: ev ? '창업설명회 팝업' : '팝업 간편 신청' });
       pf.hidden = true; $('#popDone').hidden = false; $('#popDoneText').textContent = `${d.name.trim()}님, 신청이 접수되었습니다.`; $('#popDemo').hidden = !r.demo;
     } catch (x) { em.textContent = '전송하지 못했습니다. 1877-4121로 전화 주세요.'; em.hidden = false; }
+    finally { btn.disabled = false; btn.textContent = label; }
   });
 
   /* ---------- 부동산이즈 소식 (게시판) ---------- */
