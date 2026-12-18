@@ -417,7 +417,7 @@ Analytics.load();
     try {
       const res = await fetch(CONFIG.ENDPOINT + '?type=posts', { cache: 'no-store' });
       const j = await res.json();
-      if (Array.isArray(j.items) && j.items.length) {
+      if (Array.isArray(j.items)) {        // 빈 배열도 반영해야 시트에서 내린 글이 사라집니다
         const ids = new Set(POSTS.map((p) => p.id));
         posts = POSTS.concat(j.items.filter((p) => p && p.id && p.title && !ids.has(p.id)));
         renderPosts();
