@@ -216,6 +216,19 @@ table{width:100%;border-collapse:collapse;min-width:560px;background:#fff}
 th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
 th{background:var(--ground);font-weight:700;color:var(--navy);white-space:nowrap}
 tr:last-child td{border-bottom:0}
+/* 휴대폰: 옆으로 밀지 않아도 보이게. 머리글이 있는 3칸 표는 [구분 | 주기] 아래에 내용을 둡니다 */
+@media (max-width:640px){
+  table{min-width:0}
+  th,td{padding:12px 14px;overflow-wrap:anywhere}
+  table:has(thead),table:has(thead) tbody{display:block}
+  table:has(thead) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table:has(thead) tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  table:has(thead) tr:last-child{border-bottom:0}
+  table:has(thead) td{padding:0;border:0}
+  table:has(thead) td:nth-child(1){font-weight:700;color:var(--navy)}
+  table:has(thead) td:nth-child(2){grid-row:2;grid-column:1/-1}
+  table:has(thead) td:nth-child(3){text-align:right;font-size:14px;color:var(--muted)}
+}
 
 /* faq */
 .faq{display:flex;flex-direction:column;gap:10px}
